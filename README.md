@@ -27,6 +27,7 @@ Needs Node 20.19+ or 22.12+.
 - Every upload to the `main` branch on GitHub builds the site and publishes it at https://hemanathankalidoss-arch.github.io/hema_portfolio/ (see `.github/workflows/publish.yml`).
 - This needs a public repository with Settings, Pages, Source set to "GitHub Actions". While the repository is private, publishing is skipped.
 - To publish again without a change: Actions, "Publish website", "Run workflow".
+- The picture shown when the link is shared is `public/share.jpg` (1200 x 630). If the site moves to another address, change the address of `og:image` in `index.html`.
 
 ## Change content
 Projects, jobs, skills and contact details are in `src/data.js`. Page titles and descriptions are in `src/pages.js`. Headings are in the page components in `src/components/`.
