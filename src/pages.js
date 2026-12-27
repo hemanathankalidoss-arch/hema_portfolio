@@ -3,6 +3,9 @@ import { projects } from './data.js'
 
 const who = 'Hemanathan K'
 
+// the site's main address, with a slash at the end: used for Google and for the picture shown when a link is shared
+export const site = 'https://hemanathan.pages.dev/'
+
 // the colour each page opens in, shown before the styles load
 export const looks = { orange: '#fe390c', cream: '#fff2e2' }
 

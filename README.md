@@ -24,12 +24,14 @@ Needs Node 20.19+ or 22.12+.
 - Open the built site through a web server (`npm run preview`). Double-clicking `dist/index.html` will not work.
 
 ## Publish
-- Every upload to the `main` branch on GitHub builds the site and publishes it at https://hemanathankalidoss-arch.github.io/hema_portfolio/ (see `.github/workflows/publish.yml`).
-- This needs a public repository with Settings, Pages, Source set to "GitHub Actions". While the repository is private, publishing is skipped.
-- To publish again without a change: Actions, "Publish website", "Run workflow".
-- Cloudflare Pages: preset "React (Vite)", build command `npm run build`, output folder `dist`. It also publishes after every upload to `main`.
+- The main address is https://hemanathan.pages.dev/ (Cloudflare Pages). Every upload to the `main` branch on GitHub publishes it again.
+- The same upload also publishes a copy at https://hemanathankalidoss-arch.github.io/hema_portfolio/ (see `.github/workflows/publish.yml`).
+- The GitHub copy needs a public repository with Settings, Pages, Source set to "GitHub Actions". While the repository is private, publishing is skipped.
+- To publish the GitHub copy again without a change: Actions, "Publish website", "Run workflow".
+- Cloudflare settings: project `hemanathan`, preset "React (Vite)", build command `npm run build`, output folder `dist`.
 - Mistyped addresses show `public/404.html`.
-- The picture shown when the link is shared is `public/share.jpg` (1200 x 630). If the site moves to another address, change the address of `og:image` in `index.html`.
+- The picture shown when the link is shared is `public/share.jpg` (1200 x 630).
+- If the site moves to another address, change `site` in `src/pages.js`. The build uses it for the sharing picture, for the main address of each page, and for `sitemap.xml` and `robots.txt`, which search engines read.
 
 ## Change content
 Projects, jobs, skills and contact details are in `src/data.js`. Page titles and descriptions are in `src/pages.js`. Headings are in the page components in `src/components/`.

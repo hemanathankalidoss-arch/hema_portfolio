@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { looks, pages } from './src/pages.js'
+import { looks, pages, site } from './src/pages.js'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -18,6 +18,10 @@ function render(html, p) {
     .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(p.title))
     .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(p.text))
     .replace(/(src|href)="\.\//g, (_, a) => `${a}="${root}`)
+    .replace('<meta property="og:type"', (tag) => `<link rel="canonical" href="${site}${p.path}" />
+    <meta property="og:url" content="${site}${p.path}" />
+    <meta property="og:image" content="${site}share.jpg" />
+    ${tag}`)
 }
 
 function multiPage() {
@@ -47,6 +51,9 @@ function multiPage() {
       if (!fs.existsSync(file)) return
       const html = fs.readFileSync(file, 'utf8')
       for (const p of pages) { const dir = path.join(out, p.path); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), render(html, p)) }
+      // the list of pages for Google and other search engines
+      fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`)
+      fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`)
     },
   }
 }
