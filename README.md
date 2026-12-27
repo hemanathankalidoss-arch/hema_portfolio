@@ -30,6 +30,7 @@ Needs Node 20.19+ or 22.12+.
 - To publish the GitHub copy again without a change: Actions, "Publish website", "Run workflow".
 - Cloudflare settings: project `hemanathan`, preset "React (Vite)", build command `npm run build`, output folder `dist`.
 - Mistyped addresses show `public/404.html`.
+- `public/google66bafbebf01313ad.txt` and `public/_redirects` prove to Google Search Console that the site is yours. Keep both.
 - The picture shown when the link is shared is `public/share.jpg` (1200 x 630).
 - If the site moves to another address, change `site` in `src/pages.js`. The build uses it for the sharing picture, for the main address of each page, and for `sitemap.xml` and `robots.txt`, which search engines read.
 

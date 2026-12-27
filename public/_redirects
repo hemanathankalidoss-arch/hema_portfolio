@@ -1,0 +1,2 @@
+# Google Search Console: proof that the site is ours. Cloudflare redirects .html files and Google does not follow that, so the text is served at the exact address.
+/google66bafbebf01313ad.html /google66bafbebf01313ad.txt 200
