@@ -101,7 +101,14 @@ export function Career() {
 export function Contact({ full = false }) {
   const ref = useRef(), [ok, setOk] = useState(false)
   useGSAP(() => { if (!reduced) gsap.fromTo('.bigmail', { fontStretch: '50%' }, { fontStretch: '100%', ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 85%', end: 'top 15%', scrub: true } }) }, { scope: ref })
-  const copy = () => navigator.clipboard.writeText(person.email).then(() => { setOk(true); setTimeout(() => setOk(false), 2200) }).catch(() => {})
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(person.email) } catch { // no clipboard on addresses without https: copy the old way
+      const box = Object.assign(document.createElement('textarea'), { value: person.email, readOnly: true })
+      box.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(box); box.select()
+      const done = document.execCommand('copy'); box.remove(); if (!done) return
+    }
+    setOk(true); setTimeout(() => setOk(false), 2200)
+  }
   return (
     <footer id="contact" className={`contact ${full ? '' : 'compact'}`} ref={ref} data-look="orange">
       <Kinetic as={full ? 'h1' : 'h2'}>Got footage? Let’s cut it.</Kinetic>

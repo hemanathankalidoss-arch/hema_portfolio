@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page not found | Hemanathan K</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fe390c" />
+    <style>
+      body { margin: 0; min-height: 100vh; box-sizing: border-box; padding: 24px clamp(18px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: #fe390c; color: #fff2e2; font: 700 20px/1.5 system-ui, sans-serif }
+      h1 { margin: 0; font-size: clamp(44px, 10vw, 130px); line-height: 1; font-weight: 900; letter-spacing: -.02em }
+      p { margin: 24px 0 32px; max-width: 28em }
+      a { padding: 13px 26px; border-radius: 99px; background: #1a1a1a; color: #fff2e2; text-decoration: none }
+      a:focus-visible { outline: 3px solid #fff2e2; outline-offset: 3px }
+    </style>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p>The address may be mistyped, or the page may have moved.</p>
+    <a href="/">Go to the home page</a>
+    <script>
+      // on GitHub Pages the site lives in a folder
+      if (location.pathname.startsWith('/hema_portfolio/')) document.querySelector('a').href = '/hema_portfolio/'
+    </script>
+  </body>
+</html>
